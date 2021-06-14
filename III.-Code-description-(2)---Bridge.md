@@ -12,9 +12,12 @@ The logic for initializing the bridge and cars that are moving on it is placed i
 * `name` which is the number of the car, 
 * `carDirection` direction in which the car is moving represented by enum `Direction` with 'Left', 'Right' and 'None` properties and
 * `carGui`- reference of `CarGui` visual representation of a car  
-`takeBridge()` controls when a car can move on the bridge and when must wait. When there is a car on the bridge for the first time enum `Direction` is `None` and then is set after the car's direction. The car must wait when its direction is different from the bridge direction, cars trying to cross the bridge are more than bridge capacity, or when the bridge is closed during an inspection. If all requirements are met the car move through the bridge.
+`takeBridge()` controls when a car can move on the bridge and when must wait. When there is a car on the bridge for the first time enum `Direction` is `None` and then is set after the car's direction. The car must wait when its direction is different from the bridge direction, cars trying to cross the bridge are more than bridge capacity, or when the bridge is closed during an inspection. If all requirements are met the car move through the bridge. Then is called `carGui.runCar()` and animation for a car crossing the bridge is started.
 `leaveBridge()` indicates when a car leaves the bridge by reducing `carsOnBridge` by one. When `carsOnBridge` reaches 0 cars on the bridge all sleeping threads are notified so other cars can cross the bridge too.
 
 ***
 
-2. `Car.java`
+2. `Car.java` here is placed logic for the objects (cars) to move through the bridge. Cars are threads that are started in `Main`. When a thread is started is does the following things:
+* initialize GUI for the car by calling `CarGui`
+* from `Bridge` instance calls `takeBridge()`
+* tricky one here is that animation of the cars crossing the bridge must finish before `leaveBridge()` to be called. To understand when animation is finished is used `setOnFinished()`. That method waits for running animation to finish and then 

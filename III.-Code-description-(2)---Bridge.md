@@ -20,4 +20,8 @@ The logic for initializing the bridge and cars that are moving on it is placed i
 2. `Car.java` here is placed logic for the objects (cars) to move through the bridge. Cars are threads that are started in `Main`. When a thread is started is does the following things:
 * initialize GUI for the car by calling `CarGui`
 * from `Bridge` instance calls `takeBridge()`
-* tricky one here is that animation of the cars crossing the bridge must finish before `leaveBridge()` to be called. To understand when animation is finished is used `setOnFinished()`. That method waits for running animation to finish and then 
+* tricky one here is that animation of the cars crossing the bridge must finish before `leaveBridge()` to be called. To understand when animation is finished is used `setOnFinished()`. That method waits for running animation to finish and only after this it executes the code placed in its body. Namely, leaving the bridge and removing the passing car from the screen.
+
+***
+
+3. `StateContainer.java`

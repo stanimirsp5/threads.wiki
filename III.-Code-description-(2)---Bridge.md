@@ -28,4 +28,11 @@ The logic for initializing the bridge and cars moving on it is placed in the `Br
 ***
 
 3. `StateContainer.java`
-`StateContainer` is a singleton, object that's created just once, and its instance is sheared across the application. The need to create it came from the fact that there must be communication between `InspectorWorkProtocol` and `Bridge`. So when there is inspection and bridge must be closed `InspectorWorkProtocol` must alert `Bridge` for the cars to stop. That's happening through `StateContainer` something like a means of communication between the two objects.
+`StateContainer` is a singleton, object that's created just once, and its instance is sheared across the application. The need to create it came from the fact that there must be communication between `InspectorWorkProtocol` and `Bridge`. So when there is inspection and bridge must be closed `InspectorWorkProtocol` must alert `Bridge` for the cars to stop. That's happening through `StateContainer` which plays the role of means of communication between the two objects.
+The second method is `setBridge()` which is called right after initializing // todo fix
+
+
+***
+
+4. `Observable.java`
+`Observable` interface follows the observable pattern. It has only one method accepting one argument `update(boolean isBridgeClosed)`. All objects implementing `Observable` interface will be notified when variable `isBridgeClosed` is changed. The moment when the update method is called is in `StateContainer`.

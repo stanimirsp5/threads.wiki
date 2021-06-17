@@ -1,5 +1,7 @@
 The logic for initializing the bridge and cars moving on it is placed in the `Bridge` folder.
+
 ![](https://i.ibb.co/Dbq1RNs/Screenshot-2021-06-17-at-23-40-59.png)
+
 ***
 
 1. `Bridge.java` has four instance variables:
@@ -7,7 +9,9 @@ The logic for initializing the bridge and cars moving on it is placed in the `Br
 * `bridgeDirection` - is determined depending on the direction of the cars moving on the bridge. `None` by default
 * `carsOnBridge` - monitors the number of cars moving on the bridge at the moment
 * `isBridgeClosed` is boolean when `true` there is inspection going on and is not allowed for cars to cross the bridge. When is `false` cars can cross the bridge freely. 
+
 ![Bridge](https://i.ibb.co/xC1Qn1V/Screenshot-2021-06-17-at-23-44-47.png)
+
 `Bridge` class has two important methods: `takeBridge()` and `leaveBridge()`. `takeBridge()` accepts three parameters: 
 * `name` which is the number of the car, 
 * `carDirection` direction in which the car is moving represented by enum `Direction` with 'Left', 'Right' and 'None` properties and
@@ -21,7 +25,9 @@ The logic for initializing the bridge and cars moving on it is placed in the `Br
 ***
 
 2. `Car.java` 
+
 ![Car](https://i.ibb.co/3rw1ck8/Screenshot-2021-06-17-at-23-47-16.png)
+
 Here is placed logic for the objects (cars) to move through the bridge. Cars are threads that are started in `Main`. When a thread is started is does the following things:
 * initialize GUI for the car by calling `CarGui`
 * from `Bridge` instance calls `takeBridge()`

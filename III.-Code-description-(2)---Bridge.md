@@ -1,5 +1,5 @@
 The logic for initializing the bridge and cars moving on it is placed in the `Bridge` folder.
-![](https://ibb.co/26bFkwm)
+![](https://i.ibb.co/Dbq1RNs/Screenshot-2021-06-17-at-23-40-59.png)
 ***
 
 1. `Bridge.java` has four instance variables:

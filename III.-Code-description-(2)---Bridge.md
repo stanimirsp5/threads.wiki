@@ -31,9 +31,9 @@ Here is placed logic for the objects (cars) to move through the bridge. Cars are
 
 3. `StateContainer.java`
 
-`StateContainer` is a singleton, object that's created just once, and its instance is sheared across the application. The need to create it came from the fact that there must be communication between `InspectorWorkProtocol` and `Bridge`. So when there is inspection and bridge must be closed `InspectorWorkProtocol` must alert `Bridge` for the cars to stop. That's happening through `StateContainer` which plays the role of means of communication between the two objects.
-The second method is `setBridge()` which is called right after initializing // todo fix
+![StateContainer](https://i.ibb.co/ZYyJLgF/Screenshot-2021-06-17-at-23-49-25.png)
 
+`StateContainer` is a singleton, object that's created just once, and its instance is sheared across the application. The need to create it came from the fact that there must be communication between `InspectorWorkProtocol` and `Bridge`. So when there is inspection and bridge must be closed `InspectorWorkProtocol` must alert `Bridge` for the cars to stop. That's happening through `StateContainer` which plays the role of means of communication between the two objects. `StateContainer` is initialized in `Main` and the constructor accepts an argument of type `Bridge`.
 
 ***
 

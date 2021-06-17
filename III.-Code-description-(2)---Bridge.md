@@ -7,7 +7,7 @@ The logic for initializing the bridge and cars moving on it is placed in the `Br
 * `bridgeDirection` - is determined depending on the direction of the cars moving on the bridge. `None` by default
 * `carsOnBridge` - monitors the number of cars moving on the bridge at the moment
 * `isBridgeClosed` is boolean when `true` there is inspection going on and is not allowed for cars to cross the bridge. When is `false` cars can cross the bridge freely. 
-
+![Bridge](https://i.ibb.co/xC1Qn1V/Screenshot-2021-06-17-at-23-44-47.png)
 `Bridge` class has two important methods: `takeBridge()` and `leaveBridge()`. `takeBridge()` accepts three parameters: 
 * `name` which is the number of the car, 
 * `carDirection` direction in which the car is moving represented by enum `Direction` with 'Left', 'Right' and 'None` properties and

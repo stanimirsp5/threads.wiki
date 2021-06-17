@@ -1,4 +1,4 @@
-The logic for initializing the bridge and cars that are moving on it is placed in `Bridge` folder.
+The logic for initializing the bridge and cars moving on it is placed in the `Bridge` folder.
 
 ***
 
@@ -12,8 +12,11 @@ The logic for initializing the bridge and cars that are moving on it is placed i
 * `name` which is the number of the car, 
 * `carDirection` direction in which the car is moving represented by enum `Direction` with 'Left', 'Right' and 'None` properties and
 * `carGui`- reference of `CarGui` visual representation of a car  
+
 `takeBridge()` controls when a car can move on the bridge and when must wait. When there is a car on the bridge for the first time enum `Direction` is `None` and then is set after the car's direction. The car must wait when its direction is different from the bridge direction, cars trying to cross the bridge are more than bridge capacity, or when the bridge is closed during an inspection. If all requirements are met the car move through the bridge. Then is called `carGui.runCar()` and animation for a car crossing the bridge is started.
-`leaveBridge()` indicates when a car leaves the bridge by reducing `carsOnBridge` by one. When `carsOnBridge` reaches 0 cars on the bridge all sleeping threads are notified so other cars can cross the bridge too.
+`leaveBridge()` indicates when a car leaves the bridge by reducing `carsOnBridge` by one. When `carsOnBridge` reaches 0 cars on the bridge, all sleeping threads are notified to cross the bridge.
+
+`update()` method comes from `Observable` interface which `Bridge` implements. What it does is listen for the beginning or ending of inspection and respectfully change the value of `isBridgeClosed` variable. 
 
 ***
 
@@ -25,3 +28,4 @@ The logic for initializing the bridge and cars that are moving on it is placed i
 ***
 
 3. `StateContainer.java`
+`StateContainer` is a singleton, object that's created just once, and its instance is sheared across the application. The need to create it came from the fact that there must be communication between `InspectorWorkProtocol` and `Bridge`. So when there is inspection and bridge must be closed `InspectorWorkProtocol` must alert `Bridge` for the cars to stop. That's happening through `StateContainer` something like a means of communication between the two objects.

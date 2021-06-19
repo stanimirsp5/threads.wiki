@@ -21,4 +21,13 @@ In _try-with-resources_ is initialized `ServerSocket` listening for a specific p
 * `threadsList` - collection of all sockets
 * `iwp` of type `InspectorWorkProtocol` - chat protocol between clients
 
+First, in the `run()` method, a message is received from the client and it's saved in the `clientInput` variable. Then chat protocol is initialized. In while loop input from the client has been read from bytes into characters, processed through the chat protocol, and in `printToAllClients()` the message is printed back to all clients. 
 
+![ServerThread](https://i.ibb.co/zXpkhRW/Screenshot-2021-06-19-at-17-45-44.png)
+
+
+***
+
+3. `Inspector.java`
+
+`Inspector` class represents the _Client_. First from the `createInspector()` method is created the GUI for the chat by initializing the `ChatWindowFactory` 

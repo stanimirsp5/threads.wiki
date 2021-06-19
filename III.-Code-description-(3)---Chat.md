@@ -10,3 +10,10 @@ In `Chat` folder are placed classes for server, clients, and chat protocol.
 
 In _try-with-resources_ is initialized `ServerSocket` listening for a specific port 4444. It must be in _try-with-resources_, because `ServerSocket` is not disposable, and in that way ensure that resource will be closed at the end of the statement. In `while` loop listen for the creation of a new client. After the connection between client and server is established `ServerThread` is initialized. Then
 
+![Server](https://i.ibb.co/gdz9BJT/Screenshot-2021-06-19-at-13-24-34.png)
+
+***
+
+2. `ServerThread.java`
+
+

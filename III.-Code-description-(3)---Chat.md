@@ -30,4 +30,4 @@ First, in the `run()` method, a message is received from the client and it's sav
 
 3. `Inspector.java`
 
-`Inspector` class represents the _Client_. First from the `createInspector()` method is created the GUI for the chat by initializing the `ChatWindowFactory` 
+`Inspector` class represents the _Client_. First, from the `createInspector()` method is created the GUI for the chat by initializing the `ChatWindowFactory`. Then is established connection with the _Server_ and communication begins. `ClientListener` class takes care that every _Client_ can receive a message from the _Server_ and send it to the other _Clients_. For every `Inspector` there is one `ClientListener` running on a separate thread. It reads output from the server and prints it on the chat window on each inspector. It's important for `ClientListener` to runs on a separate thread because...

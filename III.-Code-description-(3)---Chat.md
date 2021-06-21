@@ -30,4 +30,15 @@ First, in the `run()` method, a message is received from the client and it's sav
 
 3. `Inspector.java`
 
-`Inspector` class represents the _Client_. First, from the `createInspector()` method is created the GUI for the chat by initializing the `ChatWindowFactory`. Then is established connection with the _Server_ and communication begins. `ClientListener` class takes care that every _Client_ can receive a message from the _Server_ and send it to the other _Clients_. For every `Inspector` there is one `ClientListener` running on a separate thread. It reads output from the server and prints it on the chat window on each inspector. It's important for `ClientListener` to runs on a separate thread because...
+`Inspector` class represents the _Client_. First, from the `createInspector()` method is created the GUI for the chat by initializing the `ChatWindowFactory`. Then is established connection with the _Server_ and communication begins. `ClientListener` class takes care that every _Client_ can receive a message from the _Server_ and send it to the other _Clients_. For every `Inspector` there is one `ClientListener` running on a separate thread. It reads output from the server and prints it on the chat window on each inspector.
+
+![Inspectors](https://i.ibb.co/3dKCFjm/Screenshot-2021-06-21-at-18-27-14.png)
+
+ It's important for `ClientListener` to runs on a separate thread because when the client is waiting for input from e.g the user it's called `wait()` on the client thread, he is `frozen` client can't do any action further. So when client1 sends a message, the server receives and forwards it to other clients. Unfortunately, they wouldn't receive a response from the server, because they are waiting for user input. That's why there must be two threads for the client - the first processing the user input and the second server output. Otherwise, other clients will always waiting for user input and would miss the server output.
+
+![ClientListener](https://i.ibb.co/z68gCZM/Screenshot-2021-06-21-at-18-55-11.png)
+
+
+***
+
+4. `InspectorWorkProtocol.java`

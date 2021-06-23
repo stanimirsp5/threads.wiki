@@ -8,4 +8,4 @@ There is n number of cars from both sides of the one-way bridge trying to cross 
 
 ***
 
-# [Workshop directory](https://github.com/stanimirsp5/threads/tree/main/src/ExamWorkshop/InspectorsOnBridge)
+# [Inspectors on the bridge directory](https://github.com/stanimirsp5/threads/tree/main/src/ExamWorkshop/InspectorsOnBridge)
